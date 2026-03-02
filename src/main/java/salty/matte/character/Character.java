@@ -7,12 +7,14 @@ public abstract class Character {
 
     private double health;
     private double mana;
+    private final Gear gear;
     private final Attributes attributes;
 
     public Character(Attributes attributes) {
         this.health = BASE_HEALTH * attributes.getStamina();
         this.mana = BASE_MANA * attributes.getIntellect();
         this.attributes = attributes;
+        gear = new Gear();
     }
 
     public double getHealth() {
@@ -33,5 +35,9 @@ public abstract class Character {
 
     public Attributes getAttributes() {
         return attributes;
+    }
+
+    public Gear getGear() {
+        return gear;
     }
 }
