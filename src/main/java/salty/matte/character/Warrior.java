@@ -10,8 +10,8 @@ public class Warrior extends MeleeCharacter{
     private static final int BASE_STAMINA = 6;
     private static final int BASE_SPIRIT = 1;
 
-    public Warrior() {
-        super(new Attributes(
+    public Warrior(String name) {
+        super(name, new Attributes(
                 BASE_STRENGTH,
                 BASE_AGILITY,
                 BASE_INTELLECT,
