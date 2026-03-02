@@ -1,6 +1,8 @@
 package salty.matte;
 
+import salty.matte.battle.Battle;
 import salty.matte.character.Character;
+import salty.matte.character.Rogue;
 import salty.matte.character.Warrior;
 
 import java.util.Scanner;
@@ -13,16 +15,24 @@ public class JavaRpg {
         String classChoice;
 
         do {
-            System.out.println("Choose a class");
+            System.out.println("Choose a class (warrior or rogue)");
             classChoice = scanner.next();
-        } while (!classChoice.equals("warrior"));
+        } while (!classChoice.equals("warrior") && !classChoice.equals("rogue"));
 
         System.out.println("Enter a name for your character");
-        String name = scanner.next().isEmpty() ? scanner.next() : "Player";
+        String name = scanner.next();
 
-        Character player = new Warrior(name);
+        Character player = switch (classChoice) {
+            case "rogue" -> new Rogue(name);
+            default -> new Warrior(name);
+        };
 
         // Create NPC make user able to choose opponent when there is more character classes
         Character npc = new Warrior("An Evil NPC");
+
+        Battle battle = new Battle(player, npc);
+        battle.start();
+
+        scanner.close();
     }
 }
