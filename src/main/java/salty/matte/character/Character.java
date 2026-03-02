@@ -4,7 +4,7 @@ public abstract class Character {
 
     private double health;
     private double mana;
-    private Attributes attributes;
+    private final Attributes attributes;
 
     public Character(double health, double mana, Attributes attributes) {
         this.health = health;
