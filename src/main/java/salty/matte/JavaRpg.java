@@ -2,7 +2,7 @@ package salty.matte;
 
 import java.util.Scanner;
 
-public class Main {
+public class JavaRpg {
     static void main() {
         System.out.println("JAVA RPG");
         Scanner scanner = new Scanner(System.in);
