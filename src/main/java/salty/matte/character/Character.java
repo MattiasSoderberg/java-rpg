@@ -2,13 +2,16 @@ package salty.matte.character;
 
 public abstract class Character {
 
+    private static final double BASE_HEALTH = 10;
+    private static final double BASE_MANA = 15;
+
     private double health;
     private double mana;
     private final Attributes attributes;
 
-    public Character(double health, double mana, Attributes attributes) {
-        this.health = health;
-        this.mana = mana;
+    public Character(Attributes attributes) {
+        this.health = BASE_HEALTH * attributes.getStamina();
+        this.mana = BASE_MANA * attributes.getIntellect();
         this.attributes = attributes;
     }
 
