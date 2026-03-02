@@ -7,8 +7,8 @@ public class MeleeCharacter extends Character {
     private double criticalStrikeChance;
     private double hitChance;
 
-    public MeleeCharacter(Attributes attributes) {
-        super(attributes);
+    public MeleeCharacter(String name, Attributes attributes) {
+        super(name, attributes);
         attackSpeed = (attributes.getAgility() / 10.0) + this.getGear().getMainHand().getSpeed();
         attackPower = (attributes.getStrength() / 10.0) + this.getGear().getMainHand().getDamage();
     }
