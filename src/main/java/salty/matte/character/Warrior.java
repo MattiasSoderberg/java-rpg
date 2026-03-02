@@ -1,0 +1,22 @@
+package salty.matte.character;
+
+import salty.matte.weapon.sword.TwoHandSword;
+
+public class Warrior extends MeleeCharacter{
+
+    private static final int BASE_STRENGTH = 8;
+    private static final int BASE_AGILITY = 4;
+    private static final int BASE_INTELLECT = 1;
+    private static final int BASE_STAMINA = 6;
+    private static final int BASE_SPIRIT = 1;
+
+    public Warrior() {
+        super(new Attributes(
+                BASE_STRENGTH,
+                BASE_AGILITY,
+                BASE_INTELLECT,
+                BASE_STAMINA,
+                BASE_SPIRIT));
+        this.getGear().setMainHand(new TwoHandSword());
+    }
+}
