@@ -12,4 +12,20 @@ public class MeleeCharacter extends Character {
         attackSpeed = (attributes.getAgility() / 10.0) + this.getGear().getMainHand().getSpeed();
         attackPower = (attributes.getStrength() / 10.0) + this.getGear().getMainHand().getDamage();
     }
+
+    public double getAttackSpeed() {
+        return attackSpeed;
+    }
+
+    public void setAttackSpeed(double attackSpeed) {
+        this.attackSpeed = attackSpeed;
+    }
+
+    public double getAttackPower() {
+        return attackPower;
+    }
+
+    public void setAttackPower(double attackPower) {
+        this.attackPower = attackPower;
+    }
 }
