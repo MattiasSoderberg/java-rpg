@@ -11,12 +11,14 @@ public class Warrior extends MeleeCharacter{
     private static final int BASE_SPIRIT = 1;
 
     public Warrior(String name) {
+        Gear gear = new Gear();
+        gear.setMainHand(new TwoHandSword());
         super(name, new Attributes(
                 BASE_STRENGTH,
                 BASE_AGILITY,
                 BASE_INTELLECT,
                 BASE_STAMINA,
-                BASE_SPIRIT));
-        this.getGear().setMainHand(new TwoHandSword());
+                BASE_SPIRIT),
+                gear);
     }
 }
