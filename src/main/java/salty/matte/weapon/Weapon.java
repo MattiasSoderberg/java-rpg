@@ -2,15 +2,15 @@ package salty.matte.weapon;
 
 public abstract class Weapon {
 
-    private final double damage;
+    private final WeaponDamage damage;
     private final double speed;
 
-    public Weapon(double damage, double speed) {
-        this.damage = damage;
+    public Weapon(int minDamage, int maxDamage, double speed) {
+        this.damage = new WeaponDamage(minDamage, maxDamage);
         this.speed = speed;
     }
 
-    public double getDamage() {
+    public WeaponDamage getDamage() {
         return damage;
     }
 
