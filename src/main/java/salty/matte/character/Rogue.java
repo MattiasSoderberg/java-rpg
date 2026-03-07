@@ -1,6 +1,6 @@
 package salty.matte.character;
 
-import salty.matte.weapon.Dagger;
+import salty.matte.weapon.dagger.Dagger;
 
 public class Rogue extends MeleeCharacter {
 
