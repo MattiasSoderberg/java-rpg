@@ -29,7 +29,7 @@ public abstract class Character implements Fightable {
         this.attributes = attributes;
         this.gear = gear;
         attackSpeed = (attributes.getAgility() / 10.0) + this.getGear().getMainHand().getSpeed();
-        attackPower = (attributes.getStrength() / 10.0) + this.getGear().getMainHand().getDamage();
+        attackPower = attributes.getStrength() / 10.0;
     }
 
     public String getName() {
@@ -97,8 +97,9 @@ public abstract class Character implements Fightable {
     }
 
     public void attack(Character target) {
-        int die = random.nextInt(6) + 1;
-        double damage = getAttackPower() + die;
+        int weaponDamage = random.nextInt(getGear().getMainHand().getDamage().minDamage(),
+                getGear().getMainHand().getDamage().maxDamage());
+        double damage = getAttackPower() + weaponDamage;
 
         target.setHealth(target.getHealth() - damage);
 
