@@ -1,6 +1,6 @@
 package salty.matte.character;
 
-import salty.matte.weapon.sword.TwoHandSword;
+import salty.matte.weapon.sword.twoHandSword.TwoHandedSword;
 
 public class Warrior extends MeleeCharacter{
 
@@ -12,7 +12,7 @@ public class Warrior extends MeleeCharacter{
 
     public Warrior(String name) {
         Gear gear = new Gear();
-        gear.setMainHand(new TwoHandSword());
+        gear.setMainHand(new TwoHandedSword());
         super(name, new Attributes(
                 BASE_STRENGTH,
                 BASE_AGILITY,
