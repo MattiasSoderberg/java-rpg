@@ -1,6 +1,4 @@
-package salty.matte.character;
-
-import java.util.Timer;
+package salty.matte.app.entity;
 
 public interface Fightable {
     void attack(Character target);

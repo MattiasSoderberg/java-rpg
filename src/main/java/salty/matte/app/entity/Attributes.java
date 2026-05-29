@@ -1,4 +1,4 @@
-package salty.matte.character;
+package salty.matte.app.entity;
 
 public class Attributes {
 

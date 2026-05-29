@@ -1,4 +1,6 @@
-package salty.matte.character;
+package salty.matte.app.entity;
+
+import salty.matte.app.item.gear.Gear;
 
 import java.util.Random;
 
@@ -6,6 +8,7 @@ public abstract class Character implements Fightable {
 
     private static final double BASE_HEALTH = 10;
     private static final double BASE_MANA = 15;
+    private static final int BASE_CRITICAL_STRIKE_CHANCE = 5;
     private static final Random random = new Random();
 
     private String name;
@@ -29,7 +32,7 @@ public abstract class Character implements Fightable {
         this.attributes = attributes;
         this.gear = gear;
         attackSpeed = (attributes.getAgility() / 10.0) + this.getGear().getMainHand().getSpeed();
-        attackPower = attributes.getStrength() / 10.0;
+        setCriticalStrikeChance();
     }
 
     public String getName() {
@@ -109,5 +112,9 @@ public abstract class Character implements Fightable {
         if (target.getHealth() < 0) {
             target.setHealth(0);
         }
+    }
+
+    private void setCriticalStrikeChance() {
+        criticalStrikeChance = attributes.getAgility() * 1.05 + BASE_CRITICAL_STRIKE_CHANCE;
     }
 }

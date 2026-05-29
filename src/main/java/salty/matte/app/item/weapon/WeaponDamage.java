@@ -1,4 +1,4 @@
-package salty.matte.weapon;
+package salty.matte.app.item.weapon;
 
 public record WeaponDamage(int minDamage, int maxDamage) {
 }

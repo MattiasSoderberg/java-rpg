@@ -1,6 +1,6 @@
-package salty.matte.character;
+package salty.matte.app.item.gear;
 
-import salty.matte.weapon.Weapon;
+import salty.matte.app.item.weapon.Weapon;
 
 public class Gear {
 

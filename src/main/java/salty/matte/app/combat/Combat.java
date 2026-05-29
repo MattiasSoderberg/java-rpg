@@ -1,13 +1,13 @@
-package salty.matte.battle;
+package salty.matte.app.combat;
 
-import salty.matte.character.Character;
+import salty.matte.app.entity.Character;
 
 import java.util.concurrent.Executors;
 import java.util.concurrent.ScheduledExecutorService;
 import java.util.concurrent.ScheduledFuture;
 import java.util.concurrent.TimeUnit;
 
-public class Battle {
+public class Combat {
 
     private final Character character1;
     private final Character character2;
@@ -17,7 +17,7 @@ public class Battle {
     private ScheduledFuture<?> task1;
     private ScheduledFuture<?> task2;
 
-    public Battle(Character character1, Character character2) {
+    public Combat(Character character1, Character character2) {
         this.character1 = character1;
         this.character2 = character2;
     }

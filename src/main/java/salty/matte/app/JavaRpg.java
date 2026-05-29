@@ -1,9 +1,9 @@
-package salty.matte;
+package salty.matte.app;
 
-import salty.matte.battle.Battle;
-import salty.matte.character.Character;
-import salty.matte.character.Rogue;
-import salty.matte.character.Warrior;
+import salty.matte.app.combat.Combat;
+import salty.matte.app.entity.Character;
+import salty.matte.app.entity.Rogue;
+import salty.matte.app.entity.Warrior;
 
 import java.util.Scanner;
 
@@ -30,8 +30,8 @@ public class JavaRpg {
         // Create NPC make user able to choose opponent when there is more character classes
         Character npc = new Warrior("An Evil NPC");
 
-        Battle battle = new Battle(player, npc);
-        battle.start();
+        Combat combat = new Combat(player, npc);
+        combat.start();
 
         scanner.close();
     }

@@ -1,6 +1,6 @@
-package salty.matte.weapon.sword.oneHandSword;
+package salty.matte.app.item.weapon.sword.oneHandSword;
 
-import salty.matte.weapon.Weapon;
+import salty.matte.app.item.weapon.Weapon;
 
 public class ShortSword extends Weapon {
 

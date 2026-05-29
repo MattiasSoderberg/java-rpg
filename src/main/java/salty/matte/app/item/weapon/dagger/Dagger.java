@@ -1,6 +1,6 @@
-package salty.matte.weapon.dagger;
+package salty.matte.app.item.weapon.dagger;
 
-import salty.matte.weapon.Weapon;
+import salty.matte.app.item.weapon.Weapon;
 
 public class Dagger extends Weapon {
 
