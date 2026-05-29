@@ -35,8 +35,8 @@ public class Combat {
     }
 
     private void performAttack(Character attacker, Character target) {
-        if (attacker.getHealth() <= 0 || target.getHealth() <= 0) {
-            endBattle();
+        if (!attacker.isAlive() || !target.isAlive()) {
+            endCombat();
             return;
         }
 
@@ -44,14 +44,14 @@ public class Combat {
         printHealth();
     }
 
-    private void endBattle() {
+    private synchronized void endCombat() {
         if (!scheduler.isShutdown()) {
             task1.cancel(true);
             task2.cancel(true);
             scheduler.shutdown();
 
-            Character winner = character1.getHealth() > 0 ? character1 : character2;
-            System.out.println("\n" + winner.getName() + " won the battle.");
+            Character winner = character1.isAlive() ? character1 : character2;
+            System.out.println("\n" + winner.getName() + " won the combat.");
         }
     }
 
