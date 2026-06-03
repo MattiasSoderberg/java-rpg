@@ -1,46 +1,36 @@
 package salty.matte.app.entity;
 
+import salty.matte.app.entity.resource.CombatResource;
+import salty.matte.app.entity.role.Role;
 import salty.matte.app.item.gear.Gear;
 
 import java.util.Random;
 
-public abstract class Character implements Fightable {
+public class Character implements Attackable {
 
     private static final double BASE_HEALTH = 10;
-    private static final double BASE_MANA = 15;
-    private static final int BASE_CRITICAL_STRIKE_CHANCE = 5;
+    private static final double ATTACK_POWER_DPS_DIVISOR = 14.0; // 1 AP = 14 Attack Power
+    private static final int MAX_PERCENTAGE = 100;
     private static final Random random = new Random();
 
-    private String name;
+    private final String name;
     private double health;
-    private double mana;
     private double totalHealth;
-    private double totalMana;
-    private double attackSpeed;
-    private double attackPower;
-    private double criticalStrikeChance;
-    private double hitChance;
+
+    private final Role role;
+    private final CombatResource resource;
     private final Gear gear;
     private final Attributes attributes;
 
-    public Character(String name, Attributes attributes, Gear gear) {
+    public Character(String name, Role role) {
         this.name = name;
+        this.role = role;
+        this.resource = role.getBaseCombatResource();
+        this.attributes = role.getBaseAttributes();
+        this.gear = role.getBaseGear();
+
         totalHealth = BASE_HEALTH * attributes.getStamina();
-        totalMana = BASE_MANA * attributes.getIntellect();
         health = totalHealth;
-        mana = totalMana;
-        this.attributes = attributes;
-        this.gear = gear;
-        attackSpeed = (attributes.getAgility() / 10.0) + this.getGear().getMainHand().getSpeed();
-        setCriticalStrikeChance();
-    }
-
-    public String getName() {
-        return name;
-    }
-
-    public void setName(String name) {
-        this.name = name;
     }
 
     public double getHealth() {
@@ -51,44 +41,16 @@ public abstract class Character implements Fightable {
         this.health = health;
     }
 
-    public double getMana() {
-        return mana;
-    }
-
-    public void setMana(double mana) {
-        this.mana = mana;
-    }
-
     public double getTotalHealth() {
-        return totalHealth;
+        return 10.0 * attributes.getStamina();
     }
 
     public void setTotalHealth(double totalHealth) {
         this.totalHealth = totalHealth;
     }
 
-    public double getTotalMana() {
-        return totalMana;
-    }
-
-    public void setTotalMana(double totalMana) {
-        this.totalMana = totalMana;
-    }
-
-    public double getAttackSpeed() {
-        return attackSpeed;
-    }
-
-    public void setAttackSpeed(double attackSpeed) {
-        this.attackSpeed = attackSpeed;
-    }
-
-    public double getAttackPower() {
-        return attackPower;
-    }
-
-    public void setAttackPower(double attackPower) {
-        this.attackPower = attackPower;
+    public CombatResource getResource() {
+        return resource;
     }
 
     public Attributes getAttributes() {
@@ -99,22 +61,84 @@ public abstract class Character implements Fightable {
         return gear;
     }
 
-    public void attack(Character target) {
-        int weaponDamage = random.nextInt(getGear().getMainHand().getDamage().minDamage(),
-                getGear().getMainHand().getDamage().maxDamage());
-        double damage = getAttackPower() + weaponDamage;
+    public double getAttackPower() {
+        return role.calculateAttackPower(attributes);
+    }
 
-        target.setHealth(target.getHealth() - damage);
+    public double getCriticalStrikeChance() {
+        return role.calculateCriticalStrikeChance(attributes);
+    }
+
+    public double getAttackSpeed() {
+        if (gear.getMainHand() != null) {
+            return gear.getMainHand().getSpeed();
+        }
+
+        return 2.0;
+    }
+
+    public double getHitChange() {
+        // Base hit chance vs equal level is 95%.
+        // Changes when levels are implemented
+        return 95.0;
+    }
+
+    @Override
+    public void takeDamage(double amount, String attackerName) {
+        health -= amount;
+
+        if (health < 0) {
+            health = 0;
+        }
+
+        System.out.println(attackerName + " hits " + name + " for " + Math.round(amount) +
+                " damage. (" + this.name + " HP: " + Math.round(health) + "/" + Math.round(totalHealth) + ")");
+    }
+
+    @Override
+    public boolean isAlive() {
+        return health > 0;
+    }
+
+    @Override
+    public String getName() {
+        return name;
+    }
+
+    public void attack(Character target) {
+        double hitRoll = random.nextDouble() * MAX_PERCENTAGE;
+        if (hitRoll > getHitChange()) {
+            System.out.println(this.name + " attacks " + target.getName() + " but MISSES!");
+            return;
+        }
+
+
+        // Unarmed
+        int minDmg = 1;
+        int maxDmg = 2;
+        if (gear.getMainHand() != null) {
+            minDmg = gear.getMainHand().getDamage().minDamage();
+            maxDmg = gear.getMainHand().getDamage().maxDamage();
+        }
+
+        double baseWeaponDamage = minDmg + (random.nextDouble() * (maxDmg - minDmg));
+
+        double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * getAttackSpeed();
+        double totalDamage = baseWeaponDamage + attackPowerBonus;
+
+        double critRoll = random.nextDouble() * MAX_PERCENTAGE;
+        if (critRoll <= getCriticalStrikeChance()) {
+            totalDamage *= 2.0;
+            System.out.println("*** CRITICAL STRIKE! *** ");
+        }
+
+        target.takeDamage(totalDamage, this.name);
 
         System.out.println(getName() + " attacks " + target.getName() +
-                " with " + getGear().getMainHand() + " for " + damage + " damage");
+                " with " + getGear().getMainHand() + " for " + totalDamage + " damage");
 
         if (target.getHealth() < 0) {
             target.setHealth(0);
         }
-    }
-
-    private void setCriticalStrikeChance() {
-        criticalStrikeChance = attributes.getAgility() * 1.05 + BASE_CRITICAL_STRIKE_CHANCE;
     }
 }
