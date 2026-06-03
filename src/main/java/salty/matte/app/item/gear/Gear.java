@@ -6,6 +6,10 @@ public class Gear {
 
     private Weapon mainHand;
 
+    public Gear(Weapon mainHand) {
+        this.mainHand = mainHand;
+    }
+
     public Weapon getMainHand() {
         return mainHand;
     }
