@@ -2,8 +2,9 @@ package salty.matte.app;
 
 import salty.matte.app.combat.Combat;
 import salty.matte.app.entity.Character;
-import salty.matte.app.entity.Rogue;
-import salty.matte.app.entity.Warrior;
+import salty.matte.app.entity.role.RogueRole;
+import salty.matte.app.entity.role.Role;
+import salty.matte.app.entity.role.WarriorRole;
 
 import java.util.Scanner;
 
@@ -22,13 +23,15 @@ public class JavaRpg {
         System.out.println("Enter a name for your character");
         String name = scanner.next();
 
-        Character player = switch (classChoice) {
-            case "rogue" -> new Rogue(name);
-            default -> new Warrior(name);
+        Role selectedRole = switch (classChoice) {
+            case "rogue" -> new RogueRole();
+            default -> new WarriorRole();
         };
 
+        Character player = new Character(name, selectedRole);
+
         // Create NPC make user able to choose opponent when there is more character classes
-        Character npc = new Warrior("An Evil NPC");
+        Character npc = new Character("An Evil NPC", new  WarriorRole());
 
         Combat combat = new Combat(player, npc);
         combat.start();
