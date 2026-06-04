@@ -2,7 +2,11 @@ package salty.matte.app.entity;
 
 import salty.matte.app.entity.resource.CombatResource;
 import salty.matte.app.entity.role.Role;
+import salty.matte.app.item.EquipableItem;
+import salty.matte.app.item.armor.Armor;
 import salty.matte.app.item.gear.Gear;
+import salty.matte.app.item.weapon.Weapon;
+import salty.matte.app.item.weapon.WeaponType;
 
 import java.util.Random;
 
@@ -11,6 +15,8 @@ public class Character implements Attackable {
     private static final double BASE_HEALTH = 10;
     private static final double ATTACK_POWER_DPS_DIVISOR = 14.0; // 1 AP = 14 Attack Power
     private static final int MAX_PERCENTAGE = 100;
+    private static final double OFFHAND_DAMAGE_PENALTY = 0.5;
+
     private static final Random random = new Random();
 
     private final String name;
@@ -103,6 +109,24 @@ public class Character implements Attackable {
     @Override
     public String getName() {
         return name;
+    }
+
+    public void equipItem(EquipableItem item) {
+        boolean canEquip = false;
+
+        if (item instanceof Weapon weapon) {
+            canEquip = role.getAllowedWeapons().contains(weapon.getWeaponType());
+
+            if (weapon.getWeaponType() == WeaponType.UNARMED) {
+                canEquip = true;
+            }
+        } else if (item instanceof Armor armor) {
+            canEquip = role.getAllowedArmor().contains(armor.getArmorType());
+        }
+
+        if (canEquip) {
+            gear.equip(item);
+        }
     }
 
     public void attack(Character target) {
