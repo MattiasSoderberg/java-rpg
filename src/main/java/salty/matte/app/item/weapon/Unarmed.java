@@ -2,12 +2,14 @@ package salty.matte.app.item.weapon;
 
 import salty.matte.app.item.gear.GearSlot;
 
+import java.util.Set;
+
 public class Unarmed extends Weapon {
 
     Unarmed() {
         super(
                 "Unarmed",
-                GearSlot.MAIN_HAND,
+                Set.of(GearSlot.MAIN_HAND),
                 WeaponType.UNARMED,
                 1,
                 2,
