@@ -40,7 +40,7 @@ public class Combat {
             return;
         }
 
-        attacker.attack(target);
+        attacker.mainHandAttack(target);
         printHealth();
     }
 
