@@ -14,8 +14,11 @@ public class Combat {
 
     private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(2);
 
-    private ScheduledFuture<?> task1;
-    private ScheduledFuture<?> task2;
+    private ScheduledFuture<?> character1MainHandTask;
+    private ScheduledFuture<?> character2MainHandTask;
+
+    private ScheduledFuture<?> character1OffHandTask;
+    private ScheduledFuture<?> character2OffHandTask;
 
     public Combat(Character character1, Character character2) {
         this.character1 = character1;
@@ -25,13 +28,27 @@ public class Combat {
     public void start() {
         System.out.println(character1.getName() + " engaged " + character2.getName());
 
-        long period1 = (long) (1000.0 / character1.getAttackSpeed());
-        long period2 = (long) (1000.0 / character2.getAttackSpeed());
+        long period1 = (long) (1000.0 / character1.getGear().getMainHand().getSpeed());
+        long period2 = (long) (1000.0 / character2.getGear().getMainHand().getSpeed());
 
-        task1 = scheduler.scheduleAtFixedRate(() -> performAttack(character1, character2),
+        character1MainHandTask = scheduler.scheduleAtFixedRate(() -> performAttack(character1, character2),
                 0, period1, TimeUnit.MILLISECONDS);
-        task2 = scheduler.scheduleAtFixedRate(() -> performAttack(character2, character1),
+        character2MainHandTask = scheduler.scheduleAtFixedRate(() -> performAttack(character2, character1),
                 0, period2, TimeUnit.MILLISECONDS);
+
+        if (character1.getGear().getOffHand() != null) {
+            long period = (long) (1000.0 / character1.getGear().getOffHand().getSpeed());
+
+            character1OffHandTask = scheduler.scheduleAtFixedRate(() -> performOffHandAttack(character1, character2),
+                    0, period, TimeUnit.MILLISECONDS);
+        }
+
+        if (character2.getGear().getOffHand() != null) {
+            long period = (long) (1000.0 / character2.getGear().getOffHand().getSpeed());
+
+            character2OffHandTask = scheduler.scheduleAtFixedRate(() -> performOffHandAttack(character2, character1),
+                    0, period, TimeUnit.MILLISECONDS);
+        }
     }
 
     private void performAttack(Character attacker, Character target) {
@@ -44,10 +61,29 @@ public class Combat {
         printHealth();
     }
 
+    private void performOffHandAttack(Character attacker, Character target) {
+        if (!attacker.isAlive() || !target.isAlive()) {
+            endCombat();
+            return;
+        }
+
+        attacker.offHandAttack(target);
+        printHealth();
+    }
+
     private synchronized void endCombat() {
         if (!scheduler.isShutdown()) {
-            task1.cancel(true);
-            task2.cancel(true);
+            character1MainHandTask.cancel(true);
+            character2MainHandTask.cancel(true);
+
+            if (character1OffHandTask != null) {
+                character1OffHandTask.cancel(true);
+            }
+
+            if (character2OffHandTask != null) {
+                character2OffHandTask.cancel(true);
+            }
+
             scheduler.shutdown();
 
             Character winner = character1.isAlive() ? character1 : character2;
