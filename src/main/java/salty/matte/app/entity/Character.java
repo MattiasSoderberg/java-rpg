@@ -5,6 +5,7 @@ import salty.matte.app.entity.role.Role;
 import salty.matte.app.item.EquipableItem;
 import salty.matte.app.item.armor.Armor;
 import salty.matte.app.item.gear.Gear;
+import salty.matte.app.item.gear.GearSlot;
 import salty.matte.app.item.weapon.Weapon;
 import salty.matte.app.item.weapon.WeaponType;
 
@@ -97,8 +98,8 @@ public class Character implements Attackable {
             health = 0;
         }
 
-        System.out.println(attackerName + " hits " + name + " for " + Math.round(amount) +
-                " damage. (" + this.name + " HP: " + Math.round(health) + "/" + Math.round(totalHealth) + ")");
+//        System.out.println(attackerName + " hits " + name + " for " + Math.round(amount) +
+//                " damage. (" + this.name + " HP: " + Math.round(health) + "/" + Math.round(totalHealth) + ")");
     }
 
     @Override
@@ -111,7 +112,7 @@ public class Character implements Attackable {
         return name;
     }
 
-    public void equipItem(EquipableItem item) {
+    public void equipItem(EquipableItem item, GearSlot targetSlot) {
         boolean canEquip = false;
 
         if (item instanceof Weapon weapon) {
@@ -125,7 +126,7 @@ public class Character implements Attackable {
         }
 
         if (canEquip) {
-            gear.equip(item);
+            gear.equip(item,  targetSlot);
         }
     }
 
@@ -135,19 +136,20 @@ public class Character implements Attackable {
 
         double baseWeaponDamage = minDmg + (random.nextDouble() * (maxDmg - minDmg));
 
-        double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * getAttackSpeed();
+        double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * gear.getMainHand().getSpeed();
         double totalDamage = baseWeaponDamage + attackPowerBonus;
 
         attack(target, totalDamage);
     }
 
     public void offHandAttack(Character target) {
+        System.out.println("Attacking off hand");
         int minDmg = gear.getOffHand().getDamage().minDamage();
         int maxDmg = gear.getOffHand().getDamage().maxDamage();
 
         double baseWeaponDamage = minDmg + (random.nextDouble() * (maxDmg - minDmg));
 
-        double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * getAttackSpeed();
+        double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * gear.getOffHand().getSpeed();
         double totalDamage = baseWeaponDamage + attackPowerBonus;
 
         attack(target, totalDamage);
@@ -169,6 +171,6 @@ public class Character implements Attackable {
         target.takeDamage(totalDamage, this.name);
 
         System.out.println(getName() + " attacks " + target.getName() +
-                " with " + getGear().getMainHand() + " for " + totalDamage + " damage");
+                " with " + getGear().getMainHand().getName() + " for " + Math.round(totalDamage) + " damage");
     }
 }
