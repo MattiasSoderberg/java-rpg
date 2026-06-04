@@ -3,8 +3,11 @@ package salty.matte.app.entity.role;
 import salty.matte.app.entity.Attributes;
 import salty.matte.app.entity.resource.CombatResource;
 import salty.matte.app.entity.resource.Rage;
+import salty.matte.app.item.armor.ArmorType;
 import salty.matte.app.item.gear.Gear;
-import salty.matte.app.item.weapon.sword.twoHandSword.TwoHandedSword;
+import salty.matte.app.item.weapon.WeaponType;
+
+import java.util.Set;
 
 public class WarriorRole implements Role {
 
@@ -40,7 +43,7 @@ public class WarriorRole implements Role {
 
     @Override
     public Gear getBaseGear() {
-        return new Gear(new TwoHandedSword());
+        return new Gear();
     }
 
     @Override
@@ -51,5 +54,27 @@ public class WarriorRole implements Role {
     @Override
     public double calculateCriticalStrikeChance(Attributes attributes) {
         return BASE_CRITICAL_STRIKE_CHANCE + (attributes.getAgility() / AGILITY_CRIT_RATIO);
+    }
+
+    @Override
+    public Set<WeaponType> getAllowedWeapons() {
+        return Set.of(
+                WeaponType.SWORD_1H,
+                WeaponType.SWORD_2H,
+                WeaponType.AXE_1H,
+                WeaponType.AXE_2H,
+                WeaponType.MACE_1H,
+                WeaponType.MACE_2H
+        );
+    }
+
+    @Override
+    public Set<ArmorType> getAllowedArmor() {
+        return Set.of(
+                ArmorType.CLOTH,
+                ArmorType.LEATHER,
+                ArmorType.MAIL,
+                ArmorType.SHIELD
+        );
     }
 }
