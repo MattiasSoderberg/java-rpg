@@ -5,6 +5,7 @@ import salty.matte.app.entity.resource.CombatResource;
 import salty.matte.app.entity.resource.Rage;
 import salty.matte.app.item.armor.ArmorType;
 import salty.matte.app.item.gear.Gear;
+import salty.matte.app.item.gear.GearSlot;
 import salty.matte.app.item.weapon.WeaponType;
 import salty.matte.app.item.weapon.sword.twoHandSword.TwoHandedSword;
 
@@ -45,7 +46,7 @@ public class WarriorRole implements Role {
     @Override
     public Gear getBaseGear() {
         Gear gear = new Gear();
-        gear.equip(new TwoHandedSword());
+        gear.equip(new TwoHandedSword(), GearSlot.MAIN_HAND);
 
         return gear;
     }

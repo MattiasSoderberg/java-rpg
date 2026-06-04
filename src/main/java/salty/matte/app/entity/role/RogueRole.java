@@ -5,6 +5,7 @@ import salty.matte.app.entity.resource.CombatResource;
 import salty.matte.app.entity.resource.Energy;
 import salty.matte.app.item.armor.ArmorType;
 import salty.matte.app.item.gear.Gear;
+import salty.matte.app.item.gear.GearSlot;
 import salty.matte.app.item.weapon.WeaponType;
 import salty.matte.app.item.weapon.dagger.Dagger;
 
@@ -45,7 +46,8 @@ public class RogueRole implements Role {
     @Override
     public Gear getBaseGear() {
         Gear gear = new Gear();
-        gear.equip(new Dagger());
+        gear.equip(new Dagger(), GearSlot.MAIN_HAND);
+        gear.equip(new Dagger(), GearSlot.OFF_HAND);
 
         return gear;
     }
