@@ -129,26 +129,36 @@ public class Character implements Attackable {
         }
     }
 
-    public void attack(Character target) {
-        double hitRoll = random.nextDouble() * MAX_PERCENTAGE;
-        if (hitRoll > getHitChange()) {
-            System.out.println(this.name + " attacks " + target.getName() + " but MISSES!");
-            return;
-        }
-
-
-        // Unarmed
-        int minDmg = 1;
-        int maxDmg = 2;
-        if (gear.getMainHand() != null) {
-            minDmg = gear.getMainHand().getDamage().minDamage();
-            maxDmg = gear.getMainHand().getDamage().maxDamage();
-        }
+    public void mainHandAttack(Character target) {
+        int minDmg = gear.getMainHand().getDamage().minDamage();
+        int maxDmg = gear.getMainHand().getDamage().maxDamage();
 
         double baseWeaponDamage = minDmg + (random.nextDouble() * (maxDmg - minDmg));
 
         double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * getAttackSpeed();
         double totalDamage = baseWeaponDamage + attackPowerBonus;
+
+        attack(target, totalDamage);
+    }
+
+    public void offHandAttack(Character target) {
+        int minDmg = gear.getOffHand().getDamage().minDamage();
+        int maxDmg = gear.getOffHand().getDamage().maxDamage();
+
+        double baseWeaponDamage = minDmg + (random.nextDouble() * (maxDmg - minDmg));
+
+        double attackPowerBonus = (getAttackPower() / ATTACK_POWER_DPS_DIVISOR) * getAttackSpeed();
+        double totalDamage = baseWeaponDamage + attackPowerBonus;
+
+        attack(target, totalDamage);
+    }
+
+    private void attack(Character target, double totalDamage) {
+        double hitRoll = random.nextDouble() * MAX_PERCENTAGE;
+        if (hitRoll > getHitChange()) {
+            System.out.println(this.name + " attacks " + target.getName() + " but MISSES!");
+            return;
+        }
 
         double critRoll = random.nextDouble() * MAX_PERCENTAGE;
         if (critRoll <= getCriticalStrikeChance()) {
@@ -160,9 +170,5 @@ public class Character implements Attackable {
 
         System.out.println(getName() + " attacks " + target.getName() +
                 " with " + getGear().getMainHand() + " for " + totalDamage + " damage");
-
-        if (target.getHealth() < 0) {
-            target.setHealth(0);
-        }
     }
 }
