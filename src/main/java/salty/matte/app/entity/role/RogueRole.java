@@ -44,7 +44,10 @@ public class RogueRole implements Role {
 
     @Override
     public Gear getBaseGear() {
-        return new Gear();
+        Gear gear = new Gear();
+        gear.equip(new Dagger());
+
+        return gear;
     }
 
     @Override
