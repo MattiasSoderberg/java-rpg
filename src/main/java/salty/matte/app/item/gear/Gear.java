@@ -8,15 +8,11 @@ import java.util.Map;
 
 public class Gear {
 
-    private final Map<GearSlot, EquipableItem> equipableItems;
+    private final Map<GearSlot, EquipableItem> equipableItems = new EnumMap<>(GearSlot.class);
 
-    public Gear() {
-        equipableItems = new EnumMap<>(GearSlot.class);
-    }
-
-    public void equip(EquipableItem item) {
+    public void equip(EquipableItem item, GearSlot slot) {
         if (item != null) {
-            equipableItems.put(item.getAllowedSlot(), item);
+            equipableItems.put(slot, item);
         }
     }
 
