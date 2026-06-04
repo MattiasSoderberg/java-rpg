@@ -2,20 +2,22 @@ package salty.matte.app.item;
 
 import salty.matte.app.item.gear.GearSlot;
 
+import java.util.Set;
+
 public abstract class EquipableItem {
     private final String name;
-    private final GearSlot allowedSlot;
+    private final Set<GearSlot> allowedSlots;
 
-    public EquipableItem(String name, GearSlot allowedSlot) {
+    public EquipableItem(String name, Set<GearSlot> allowedSlots) {
         this.name = name;
-        this.allowedSlot = allowedSlot;
+        this.allowedSlots = allowedSlots;
     }
 
     public String getName() {
         return name;
     }
 
-    public GearSlot getAllowedSlot() {
-        return allowedSlot;
+    public Set<GearSlot> getAllowedSlot() {
+        return allowedSlots;
     }
 }
