@@ -7,7 +7,8 @@ import salty.matte.app.item.armor.ArmorType;
 import salty.matte.app.item.gear.Gear;
 import salty.matte.app.item.gear.GearSlot;
 import salty.matte.app.item.weapon.WeaponType;
-import salty.matte.app.item.weapon.dagger.Dagger;
+import salty.matte.app.item.weapon.dagger.SmallKnife;
+import salty.matte.app.item.weapon.dagger.WornDagger;
 
 import java.util.Set;
 
@@ -46,8 +47,8 @@ public class RogueRole implements Role {
     @Override
     public Gear getBaseGear() {
         Gear gear = new Gear();
-        gear.equip(new Dagger(), GearSlot.MAIN_HAND);
-        gear.equip(new Dagger(), GearSlot.OFF_HAND);
+        gear.equip(new SmallKnife(), GearSlot.MAIN_HAND);
+        gear.equip(new WornDagger(), GearSlot.OFF_HAND);
 
         return gear;
     }
