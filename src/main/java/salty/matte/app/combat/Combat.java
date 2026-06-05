@@ -12,7 +12,7 @@ public class Combat {
     private final Character character1;
     private final Character character2;
 
-    private final ScheduledExecutorService scheduler = Executors.newScheduledThreadPool(2);
+    private final ScheduledExecutorService scheduler;
 
     private ScheduledFuture<?> character1MainHandTask;
     private ScheduledFuture<?> character2MainHandTask;
@@ -23,6 +23,18 @@ public class Combat {
     public Combat(Character character1, Character character2) {
         this.character1 = character1;
         this.character2 = character2;
+
+        int threadCount = 2;
+
+        if (character1.getGear().getOffHand() != null) {
+            threadCount += 1;
+        }
+
+        if (character2.getGear().getOffHand() != null) {
+            threadCount += 1;
+        }
+
+        scheduler = Executors.newScheduledThreadPool(threadCount);
     }
 
     public void start() {
